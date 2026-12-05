@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Whale",
+  "version": "0.5.0",
+  "identifier": "app.whale.journal",
+  "build": {
+    "frontendDist": "../src",
+    "beforeBuildCommand": "npm run build:editor"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Whale",
+        "width": 1320,
+        "height": 840,
+        "minWidth": 720,
+        "minHeight": 480,
+        "backgroundColor": "#000000",
+        "theme": "Dark",
+        "decorations": false,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Local-first trading journal and second brain",
+    "longDescription": "Whale is a local-first, open-source trading journal and second brain: linked Markdown notes, a 3D whale-shaped brain view, an Obsidian-style editor and AI (Claude or Ollama) that answers from your own journal.",
+    "publisher": "Whale contributors",
+    "copyright": "MIT License",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
